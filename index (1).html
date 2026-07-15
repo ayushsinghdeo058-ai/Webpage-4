@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proposed Her</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: sans-serif;
+    }
+
+    body {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #d9a6a6;
+      /* Prevents scrollbars when the button jumps around */
+      overflow: hidden; 
+    }
+
+    /* By default, hide the containers */
+    .container {
+      display: none;
+      flex-direction: column;
+      text-align: center;
+      align-items: center;
+      gap: 20px;
+      max-width: 500px;
+      margin: 20px;
+    }
+
+    /* Only show the container with the 'active' class */
+    .container.active {
+      display: flex;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .container .tenor-gif-embed {
+      max-width: 200px;
+    }
+
+    .container .btn {
+      display: flex;
+      gap: 25px;
+    }
+
+    .btn a {
+      text-decoration: none;
+      color: #111;
+      background: #fff;
+      padding: 10px 25px;
+      border-radius: 66px;
+      box-shadow: 0.5rem 1rem 3rem hsl(0, 0%, 0%, 0.3);
+      cursor: pointer;
+    }
+
+    /* Glowing Button CSS */
+    .glow-btn {
+      margin-top: 15px;
+      padding: 12px 28px;
+      font-size: 16px;
+      font-weight: bold;
+      color: #fff;
+      background: #e63946;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 0 10px #e63946, 0 0 20px #e63946;
+      animation: glow 1.5s infinite alternate;
+      text-decoration: none;
+    }
+
+    @keyframes glow {
+      from {
+        box-shadow: 0 0 5px #e63946, 0 0 10px #e63946;
+      }
+      to {
+        box-shadow: 0 0 15px #e63946, 0 0 25px #e63946, 0 0 35px #e63946;
+      }
+    }
+
+    /* Shayari Text Styling */
+    .shayari-text {
+      font-size: 1.3rem;
+      line-height: 1.8;
+      font-style: italic;
+      color: #551a1a;
+      background: rgba(255, 255, 255, 0.5);
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.1);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Audio Elements -->
+  <audio id="bgMusic" loop>
+    <source src="bg-music.mp3.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="clickSound">
+    <source src="Click.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- STEP 0: Initial Question -->
+  <div class="container active" id="step-0">
+    <div class="tenor-gif-embed" data-postid="22885016" data-share-method="host" data-aspect-ratio="1.04918" data-width="100%">
+      <a href="https://tenor.com/view/manja-gif-22885016">Manja Sticker</a>from <a href="https://tenor.com/search/manja-stickers">Manja Stickers</a>
+    </div>
+    
+    <h1>Do you love me? 🤗</h1>
+    <p>Ansh is all yours</p>
+
+    <div class="btn">
+      <a onclick="showScreen('step-yes')">Yes</a>
+      <a onclick="showScreen('step-1')">No</a>
+    </div>
+  </div>
+
+  <!-- STEP 1: First Rejection -->
+  <div class="container" id="step-1">
+    <div class="tenor-gif-embed" data-postid="22050818" data-share-method="host" data-aspect-ratio="1" data-width="100%">
+      <a href="https://tenor.com/view/mochi-gif-22050818">Mochi Sticker</a>from <a href="https://tenor.com/search/mochi-stickers">Mochi Stickers</a>
+    </div>
+    
+    <h1>Please think again! 🙄</h1>
+    <p>itni jaldi na matt bolo😥</p>
+
+    <div class="btn">
+      <a onclick="showScreen('step-yes')">Yes</a>
+      <a onclick="showScreen('step-2')">No</a>
+    </div>
+  </div>
+
+  <!-- STEP 2: Second Rejection -->
+  <div class="container" id="step-2">
+    <div class="tenor-gif-embed" data-postid="15195810" data-share-method="host" data-aspect-ratio="1" data-width="100%">
+      <a href="https://tenor.com/view/couple-forgive-me-asking-for-forgiveness-begging-crying-gif-15195810">Couple Forgive Me Sticker</a>from <a href="https://tenor.com/search/couple-stickers">Couple Stickers</a>
+    </div>
+
+    <h1>Ek aur baar Soch lo! 😣</h1>
+    <p>kyu aisa kar rahi ho Plzzz Man jao😣</p>
+
+    <div class="btn">
+      <a onclick="showScreen('step-yes')">Yes</a>
+      <a onclick="showScreen('step-3')">No</a>
+    </div>
+  </div>
+
+  <!-- STEP 3: Third Rejection (Running Button) -->
+  <div class="container" id="step-3">
+    <div class="tenor-gif-embed" data-postid="15974530976611222074" data-share-method="host" data-aspect-ratio="1.26923" data-width="100%">
+      <a href="https://tenor.com/view/peach-goma-phone-gif-15974530976611222074">Peach Goma Phone Sticker</a>from <a href="https://tenor.com/search/peach+goma-stickers">Peach Goma Stickers</a>
+    </div>
+
+    <h1>Cutiee pookie Man jao na! Kitna bhav khaogi 😭</h1>
+    <p>bhut glt baat hai yrr😭🎀</p>
+
+    <div class="btn">
+      <a onclick="showScreen('step-yes')">Yes</a>
+      <a id="move-random">No</a>
+    </div>
+  </div>
+
+  <!-- STEP YES: Success -->
+  <div class="container" id="step-yes">
+    <div class="tenor-gif-embed" data-postid="253027946666209433" data-share-method="host" data-aspect-ratio="1.37853" data-width="100%">
+      <a href="https://tenor.com/view/mochi-cat-mochi-and-goma-goma-and-peach-mochi-mochi-peach-cat-gif-gif-253027946666209433">Mochi Cat GIF</a>from <a href="https://tenor.com/search/mochi-gifs">Mochi GIFs</a>
+    </div>
+    <h1>I knew it! You Love me a lot 😘</h1>
+    
+    <!-- Glowing Button -->
+    <button class="glow-btn" onclick="showScreen('step-shayari')">There's something for you...</button>
+  </div>
+
+  <!-- STEP SHAYARI: The Final Surprise -->
+  <div class="container" id="step-shayari">
+    <div class="tenor-gif-embed" data-postid="20202279" data-share-method="host" data-aspect-ratio="1.17188" data-width="100%">
+      <a href="https://tenor.com/view/peach-cat-hug-gif-20202279">Peach Cat Hug GIF</a>from <a href="https://tenor.com/search/peach+cat-gifs">Peach Cat GIFs</a>
+    </div>
+    <h1>For My Dearest Dishita ❤️</h1>
+    <div class="shayari-text">
+      Na chand ki chahat hai, na taaron ki farmaish,<br>
+      Har janam mein Dishita, tera saath mile yahi hai khwaish.<br><br>
+      Meri har dhadkan pe naam bas tera hai,<br>
+      Tu hi mera ishq, tu hi mera savera hai.
+    </div>
+  </div>
+
+  <!-- Tenor Script -->
+  <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+
+  <!-- Application Logic -->
+  <script>
+    const bgMusic = document.getElementById('bgMusic');
+    const clickSound = document.getElementById('clickSound');
+
+    // Function to handle audio playback
+    function playAudioInteraction() {
+      // Reset and play click sound
+      clickSound.currentTime = 0;
+      clickSound.play().catch(e => console.log("Click sound prevented by browser", e));
+
+      // Play background music if it hasn't started yet
+      if (bgMusic.paused) {
+        bgMusic.play().catch(e => console.log("Background music prevented by browser", e));
+      }
+    }
+
+    function showScreen(screenId) {
+      playAudioInteraction();
+
+      const containers = document.querySelectorAll('.container');
+      containers.forEach(container => {
+        container.classList.remove('active');
+      });
+      document.getElementById(screenId).classList.add('active');
+    }
+
+    const moveBtn = document.getElementById('move-random');
+    
+    moveBtn.addEventListener('mouseover', moveButton);
+    moveBtn.addEventListener('touchstart', moveButton);
+
+    function moveButton(e) {
+      if(e.type === 'touchstart') {
+          e.preventDefault(); 
+          // Play sounds when trying to touch the moving button on mobile
+          playAudioInteraction();
+      }
+      
+      const windowWidth = window.innerWidth;
+      const windowHeight = window.innerHeight;
+      
+      const btnWidth = moveBtn.offsetWidth;
+      const btnHeight = moveBtn.offsetHeight;
+
+      const randomX = Math.floor(Math.random() * (windowWidth - btnWidth));
+      const randomY = Math.floor(Math.random() * (windowHeight - btnHeight));
+
+      moveBtn.style.position = 'absolute';
+      moveBtn.style.left = randomX + 'px';
+      moveBtn.style.top = randomY + 'px';
+    }
+  </script>
+</body>
+
+</html>
